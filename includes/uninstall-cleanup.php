@@ -2,7 +2,7 @@
 /**
  * Data removed when the plugin is uninstalled. Called from Freemius'
  * after_uninstall hook (see the main plugin file), not run as uninstall.php. The change timeline belongs to the free plugin and
- * stays; only Pro's settings and pending alerts are removed.
+ * stays; only Pro's settings, channel status and pending alerts are removed.
  *
  * @package SitekeelPro
  */
@@ -15,6 +15,9 @@ function skeelp_uninstall_site() {
 	delete_option( 'skeelp_settings' );
 	delete_option( 'skeelp_alert_queue' );
 	wp_clear_scheduled_hook( 'skeelp_send_alerts' );
+	wp_clear_scheduled_hook( 'skeelp_daily_digest' );
+	delete_option( 'skeelp_channel_status' );
+	delete_option( 'skeelp_digest_sent' );
 }
 
 /**

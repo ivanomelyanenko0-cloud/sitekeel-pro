@@ -1,0 +1,225 @@
+# Copyright (C) 2026 CognitoLab
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sitekeel Pro 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sitekeel-pro\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-10T21:59:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.7.1\n"
+"X-Domain: sitekeel-pro\n"
+
+#. Plugin Name of the plugin
+msgid "Sitekeel Pro"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://cognitolab.net/products/sitekeel"
+msgstr ""
+
+#. Description of the plugin
+msgid "CSV export, alerts for important changes by email, Slack, Microsoft Teams or webhook, and a daily digest, for Sitekeel."
+msgstr ""
+
+#. Author of the plugin
+msgid "CognitoLab"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://cognitolab.net"
+msgstr ""
+
+#. translators: %d: number of changes.
+#: includes/alerts.php:101
+msgid "%d important change on the site"
+msgid_plural "%d important changes on the site"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/channels.php:21
+msgid "Email"
+msgstr ""
+
+#: includes/channels.php:22
+msgid "Slack"
+msgstr ""
+
+#: includes/channels.php:23
+msgid "Microsoft Teams"
+msgstr ""
+
+#: includes/channels.php:24
+msgid "Webhook"
+msgstr ""
+
+#. translators: %s: link to the timeline.
+#: includes/channels.php:106
+msgid "Full timeline: %s"
+msgstr ""
+
+#. translators: %s: link to the alert settings.
+#: includes/channels.php:108
+msgid "Change what you get and where: %s"
+msgstr ""
+
+#: includes/channels.php:111
+msgid "WordPress could not send the email. Check your site's email setup."
+msgstr ""
+
+#: includes/channels.php:146
+#: includes/channels.php:200
+msgid "Open the timeline"
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: start of the reply.
+#: includes/channels.php:290
+msgid "The address answered %1$d: %2$s"
+msgstr ""
+
+#: includes/channels.php:304
+msgid "Sitekeel test message"
+msgstr ""
+
+#: includes/channels.php:305
+msgid "Alerts and digests from Sitekeel reach this channel."
+msgstr ""
+
+#. translators: %d: number of changes not listed.
+#: includes/digest.php:100
+msgid "And %d more change in the timeline."
+msgid_plural "And %d more changes in the timeline."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: date, 2: number of changes, 3: number of important changes.
+#: includes/digest.php:106
+msgid "%1$s: %2$d change, %3$d important"
+msgid_plural "%1$s: %2$d changes, %3$d important"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: date, 2: number of changes.
+#: includes/digest.php:108
+msgid "%1$s: %2$d change"
+msgid_plural "%1$s: %2$d changes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/export.php:25
+msgid "Export these changes (CSV)"
+msgstr ""
+
+#: includes/export.php:47
+#: includes/settings-tab.php:27
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/settings-tab.php:17
+msgid "Alerts"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/settings-tab.php:100
+msgid "Last message delivered %s."
+msgstr ""
+
+#. translators: 1: date and time, 2: error message.
+#: includes/settings-tab.php:103
+msgid "Last message failed %1$s: %2$s"
+msgstr ""
+
+#: includes/settings-tab.php:117
+msgid "Settings saved."
+msgstr ""
+
+#: includes/settings-tab.php:118
+msgid "Settings saved and the messages were sent. The status of each channel is shown below."
+msgstr ""
+
+#: includes/settings-tab.php:119
+msgid "Settings saved. Add an email address or a webhook URL first, then send a test."
+msgstr ""
+
+#: includes/settings-tab.php:120
+msgid "Settings saved. Tick \"Daily digest\" for at least one channel, then send the digest."
+msgstr ""
+
+#: includes/settings-tab.php:121
+msgid "Settings saved. Nothing changed yesterday, so there is no digest to send."
+msgstr ""
+
+#. translators: %s: list of channel names.
+#: includes/settings-tab.php:132
+msgid "This address was not saved because it is not valid: %s. Slack needs an incoming webhook URL (https://hooks.slack.com/…); Teams and webhooks need an https:// URL."
+msgstr ""
+
+#: includes/settings-tab.php:145
+msgid "Where to send"
+msgstr ""
+
+#: includes/settings-tab.php:146
+msgid "Important changes are sent together at most once every 10 minutes. The daily digest arrives around 08:00 site time with the previous day's changes, and is skipped on days when nothing changed."
+msgstr ""
+
+#: includes/settings-tab.php:150
+msgid "Channel"
+msgstr ""
+
+#: includes/settings-tab.php:151
+msgid "Address"
+msgstr ""
+
+#: includes/settings-tab.php:152
+#: includes/settings-tab.php:180
+msgid "Important changes"
+msgstr ""
+
+#: includes/settings-tab.php:153
+#: includes/settings-tab.php:181
+msgid "Daily digest"
+msgstr ""
+
+#: includes/settings-tab.php:167
+msgid "Separate several addresses with commas."
+msgstr ""
+
+#: includes/settings-tab.php:169
+msgid "An incoming webhook URL from a Slack app. Messages go to the channel chosen when the webhook was made."
+msgstr ""
+
+#: includes/settings-tab.php:171
+msgid "The URL of a Teams workflow made from the template \"Send webhook alerts to a channel\", or of an older incoming webhook."
+msgstr ""
+
+#: includes/settings-tab.php:173
+msgid "Secret (optional)"
+msgstr ""
+
+#: includes/settings-tab.php:174
+msgid "Sitekeel posts JSON with every change, its text and its details. With a secret, each request carries an X-Sitekeel-Signature header: sha256= and the HMAC-SHA256 of the body."
+msgstr ""
+
+#: includes/settings-tab.php:187
+msgid "Which changes are important"
+msgstr ""
+
+#: includes/settings-tab.php:188
+msgid "These are sent right away. The daily digest lists every change, with these first."
+msgstr ""
+
+#: includes/settings-tab.php:196
+msgid "Save"
+msgstr ""
+
+#: includes/settings-tab.php:197
+msgid "Save and send a test to every channel"
+msgstr ""
+
+#: includes/settings-tab.php:198
+msgid "Save and send yesterday's digest now"
+msgstr ""

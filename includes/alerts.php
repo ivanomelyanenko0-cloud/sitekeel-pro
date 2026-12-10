@@ -1,8 +1,8 @@
 <?php
 /**
- * Email alerts for important changes. Changes are queued as they happen and
- * sent together at most once every ten minutes, so a bulk plugin update
- * produces one email, not twenty.
+ * Alerts for important changes. Changes are queued as they happen and sent
+ * together at most once every ten minutes, so a bulk plugin update produces
+ * one message, not twenty.
  *
  * @package SitekeelPro
  */
@@ -42,8 +42,7 @@ function skeelp_watch_journal( $row ) {
 	if ( ! is_array( $row ) ) {
 		return $row;
 	}
-	$settings = skeelp_get_settings();
-	if ( $settings['alerts'] && in_array( $row['source'] . '/' . $row['event'], $settings['alert_events'], true ) ) {
+	if ( skeelp_channels_for( 'alerts' ) && in_array( $row['source'] . '/' . $row['event'], skeelp_get_settings()['alert_events'], true ) ) {
 		skeelp_alert_buffer( $row );
 		if ( ! has_action( 'shutdown', 'skeelp_queue_alerts' ) ) {
 			add_action( 'shutdown', 'skeelp_queue_alerts', 5 );
@@ -71,9 +70,9 @@ function skeelp_queue_alerts() {
 }
 
 /**
- * Sends one email with everything queued.
+ * Sends everything queued, as one message per channel.
  *
- * @return bool Whether an email was sent.
+ * @return bool Whether at least one channel took the message.
  */
 function skeelp_send_alerts() {
 	$queue = get_option( SKEELP_ALERT_QUEUE, array() );
@@ -82,22 +81,28 @@ function skeelp_send_alerts() {
 		return false;
 	}
 
-	$settings = skeelp_get_settings();
-	$site     = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	$lines    = array();
+	usort(
+		$queue,
+		static function ( $a, $b ) {
+			return strcmp( $a['occurred_at'], $b['occurred_at'] );
+		}
+	);
+	$lines = array();
 	foreach ( $queue as $row ) {
-		$row['data'] = isset( $row['data'] ) && is_array( $row['data'] ) ? $row['data'] : array();
-		$lines[]     = '- ' . get_date_from_gmt( $row['occurred_at'], get_option( 'time_format' ) ) . ': ' . skeel_describe_event( $row );
+		// Some changes are recorded after the fact, like a coupon that expired overnight.
+		$lines[] = skeelp_row_line( $row, get_date_from_gmt( $row['occurred_at'], 'Y-m-d' ) !== wp_date( 'Y-m-d' ) );
 	}
 
-	/* translators: 1: number of changes, 2: site name. */
-	$subject = sprintf( _n( '[%2$s] %1$d important change on the site', '[%2$s] %1$d important changes on the site', count( $lines ), 'sitekeel-pro' ), count( $lines ), $site );
-	$body    = implode( "\n", $lines ) . "\n\n"
-		/* translators: %s: link to the timeline. */
-		. sprintf( __( 'Full timeline: %s', 'sitekeel-pro' ), admin_url( 'admin.php?page=sitekeel' ) ) . "\n"
-		/* translators: %s: link to the alert settings. */
-		. sprintf( __( 'Change which alerts you get: %s', 'sitekeel-pro' ), admin_url( 'admin.php?page=sitekeel&tab=pro' ) ) . "\n";
-
-	return (bool) wp_mail( $settings['alert_email'], $subject, $body );
+	$results = skeelp_deliver(
+		skeelp_channels_for( 'alerts' ),
+		array(
+			'type'  => 'alert',
+			/* translators: %d: number of changes. */
+			'title' => sprintf( _n( '%d important change on the site', '%d important changes on the site', count( $lines ), 'sitekeel-pro' ), count( $lines ) ),
+			'lines' => $lines,
+			'rows'  => $queue,
+		)
+	);
+	return in_array( true, $results, true );
 }
 add_action( SKEELP_ALERT_HOOK, 'skeelp_send_alerts' );

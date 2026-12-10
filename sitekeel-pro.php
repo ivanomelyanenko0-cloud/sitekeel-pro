@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Sitekeel Pro
  * Plugin URI:        https://cognitolab.net/products/sitekeel
- * Description:       CSV export and email alerts for important changes, for Sitekeel.
- * Version:           1.0.0
+ * Description:       CSV export, alerts for important changes by email, Slack, Microsoft Teams or webhook, and a daily digest, for Sitekeel.
+ * Version:           1.1.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            CognitoLab
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKEELP_VERSION', '1.0.0' );
+define( 'SKEELP_VERSION', '1.1.0' );
 define( 'SKEELP_PLUGIN_FILE', __FILE__ );
 define( 'SKEELP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -132,6 +132,17 @@ function skeelp_boot() {
 	require_once SKEELP_PLUGIN_DIR . 'includes/settings.php';
 	require_once SKEELP_PLUGIN_DIR . 'includes/export.php';
 	require_once SKEELP_PLUGIN_DIR . 'includes/alerts.php';
+	require_once SKEELP_PLUGIN_DIR . 'includes/channels.php';
+	require_once SKEELP_PLUGIN_DIR . 'includes/digest.php';
 	require_once SKEELP_PLUGIN_DIR . 'includes/settings-tab.php';
 }
 add_action( 'plugins_loaded', 'skeelp_boot', 20 );
+
+/**
+ * Stops the scheduled jobs; settings stay for a later reactivation.
+ */
+function skeelp_deactivate() {
+	wp_clear_scheduled_hook( 'skeelp_send_alerts' );
+	wp_clear_scheduled_hook( 'skeelp_daily_digest' );
+}
+register_deactivation_hook( __FILE__, 'skeelp_deactivate' );
