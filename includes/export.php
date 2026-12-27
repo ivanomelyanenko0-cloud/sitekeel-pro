@@ -21,6 +21,9 @@ function skeelp_export_button( $filters ) {
 		<input type="hidden" name="source" value="<?php echo esc_attr( $filters['source'] ); ?>" />
 		<input type="hidden" name="days" value="<?php echo esc_attr( (string) $filters['days'] ); ?>" />
 		<input type="hidden" name="important" value="<?php echo $filters['important'] ? '1' : ''; ?>" />
+		<?php foreach ( array( 'search', 'object_type', 'object_id' ) as $key ) : ?>
+			<input type="hidden" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( isset( $filters[ $key ] ) ? (string) $filters[ $key ] : '' ); ?>" />
+		<?php endforeach; ?>
 		<?php wp_nonce_field( 'skeelp_export' ); ?>
 		<?php submit_button( __( 'Export these changes (CSV)', 'sitekeel-pro' ), 'secondary', 'submit', false ); ?>
 	</form>
@@ -37,6 +40,46 @@ add_action( 'skeel_timeline_tools', 'skeelp_export_button' );
 function skeelp_csv_cell( $value ) {
 	$value = (string) $value;
 	return ( '' !== $value && in_array( $value[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) ? "'" . $value : $value;
+}
+
+/**
+ * @param string $name File name without date and extension.
+ * @return resource Stream to write rows to.
+ */
+function skeelp_csv_start( $name ) {
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="' . $name . '-' . gmdate( 'Y-m-d' ) . '.csv"' );
+
+	$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming a download.
+	fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- UTF-8 BOM so spreadsheet apps detect the encoding.
+	return $out;
+}
+
+/**
+ * @return string[]
+ */
+function skeelp_csv_columns() {
+	return array( 'time', 'source', 'event', 'description', 'object_type', 'object_id', 'user', 'important' );
+}
+
+/**
+ * @param array  $row         Journal row.
+ * @param string $description Its wording.
+ * @return array Cells in the order of skeelp_csv_columns().
+ */
+function skeelp_csv_row( array $row, $description ) {
+	$user = (int) $row['actor_id'] ? get_userdata( (int) $row['actor_id'] ) : false;
+	return array(
+		get_date_from_gmt( $row['occurred_at'], 'Y-m-d H:i:s' ),
+		$row['source'],
+		$row['event'],
+		$description,
+		$row['object_type'],
+		(int) $row['object_id'],
+		$user ? $user->user_login : '',
+		skeel_is_important( $row ) ? 'yes' : 'no',
+	);
 }
 
 /**
@@ -57,31 +100,10 @@ function skeelp_handle_export() {
 		$offset += 500;
 	} while ( 500 === count( $batch ) && $offset < 50000 );
 
-	nocache_headers();
-	header( 'Content-Type: text/csv; charset=utf-8' );
-	header( 'Content-Disposition: attachment; filename="sitekeel-changes-' . gmdate( 'Y-m-d' ) . '.csv"' );
-
-	$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming a download.
-	fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- UTF-8 BOM so spreadsheet apps detect the encoding.
-	fputcsv( $out, array( 'time', 'source', 'event', 'description', 'object_type', 'object_id', 'user', 'important' ) );
+	$out = skeelp_csv_start( 'sitekeel-changes' );
+	fputcsv( $out, skeelp_csv_columns() );
 	foreach ( $rows as $row ) {
-		$user = (int) $row['actor_id'] ? get_userdata( (int) $row['actor_id'] ) : false;
-		fputcsv(
-			$out,
-			array_map(
-				'skeelp_csv_cell',
-				array(
-					get_date_from_gmt( $row['occurred_at'], 'Y-m-d H:i:s' ),
-					$row['source'],
-					$row['event'],
-					skeel_describe_event( $row ),
-					$row['object_type'],
-					(int) $row['object_id'],
-					$user ? $user->user_login : '',
-					skeel_is_important( $row ) ? 'yes' : 'no',
-				)
-			)
-		);
+		fputcsv( $out, array_map( 'skeelp_csv_cell', skeelp_csv_row( $row, skeel_describe_event( $row ) ) ) );
 	}
 	fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streaming a download.
 	exit;

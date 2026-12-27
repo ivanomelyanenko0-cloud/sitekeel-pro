@@ -3,7 +3,7 @@
  * Plugin Name:       Sitekeel Pro
  * Plugin URI:        https://cognitolab.net/products/sitekeel
  * Description:       CSV export, alerts for important changes by email, Slack, Microsoft Teams or webhook, and a daily digest, for Sitekeel.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            CognitoLab
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKEELP_VERSION', '1.1.0' );
+define( 'SKEELP_VERSION', '1.2.0' );
 define( 'SKEELP_PLUGIN_FILE', __FILE__ );
 define( 'SKEELP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -135,6 +135,9 @@ function skeelp_boot() {
 	require_once SKEELP_PLUGIN_DIR . 'includes/channels.php';
 	require_once SKEELP_PLUGIN_DIR . 'includes/digest.php';
 	require_once SKEELP_PLUGIN_DIR . 'includes/settings-tab.php';
+	if ( is_multisite() && function_exists( 'skeel_search_words' ) ) { // Sitekeel 1.2.0+.
+		require_once SKEELP_PLUGIN_DIR . 'includes/network.php';
+	}
 }
 add_action( 'plugins_loaded', 'skeelp_boot', 20 );
 

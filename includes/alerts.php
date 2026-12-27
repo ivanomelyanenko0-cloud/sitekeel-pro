@@ -16,10 +16,11 @@ define( 'SKEELP_ALERT_HOOK', 'skeelp_send_alerts' );
 define( 'SKEELP_ALERT_DELAY', 10 * MINUTE_IN_SECONDS );
 
 /**
- * Rows to queue in this request.
+ * Rows to queue in this request, by the site they happened on: on a multisite
+ * one request can touch several sites.
  *
  * @param array|null $row Row to add, or null to read and clear.
- * @return array[]
+ * @return array[] Site ID => rows.
  */
 function skeelp_alert_buffer( $row = null ) {
 	static $rows = array();
@@ -28,7 +29,7 @@ function skeelp_alert_buffer( $row = null ) {
 		$rows = array();
 		return $out;
 	}
-	$rows[] = $row;
+	$rows[ get_current_blog_id() ][] = $row;
 	return array();
 }
 
@@ -56,10 +57,21 @@ add_filter( 'cljournal_record_event', 'skeelp_watch_journal', 20 );
  * Stores this request's important changes and schedules the next email.
  */
 function skeelp_queue_alerts() {
-	$rows = skeelp_alert_buffer();
-	if ( ! $rows ) {
-		return;
+	foreach ( skeelp_alert_buffer() as $site => $rows ) {
+		if ( get_current_blog_id() === (int) $site ) {
+			skeelp_store_alerts( $rows );
+		} elseif ( is_multisite() && get_site( $site ) ) {
+			switch_to_blog( $site );
+			skeelp_store_alerts( $rows );
+			restore_current_blog();
+		}
 	}
+}
+
+/**
+ * @param array[] $rows Important changes of the current site.
+ */
+function skeelp_store_alerts( array $rows ) {
 	$queue = get_option( SKEELP_ALERT_QUEUE, array() );
 	$queue = array_slice( array_merge( is_array( $queue ) ? $queue : array(), $rows ), -200 );
 	update_option( SKEELP_ALERT_QUEUE, $queue, false );

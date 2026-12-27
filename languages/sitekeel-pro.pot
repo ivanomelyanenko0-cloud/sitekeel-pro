@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sitekeel Pro 1.1.0\n"
+"Project-Id-Version: Sitekeel Pro 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sitekeel-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T21:59:32+00:00\n"
+"POT-Creation-Date: 2026-12-27T14:42:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: sitekeel-pro\n"
@@ -35,7 +35,7 @@ msgid "https://cognitolab.net"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: includes/alerts.php:101
+#: includes/alerts.php:113
 msgid "%d important change on the site"
 msgid_plural "%d important changes on the site"
 msgstr[0] ""
@@ -110,13 +110,103 @@ msgid_plural "%1$s: %2$d changes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/export.php:25
+#: includes/export.php:28
+#: includes/network.php:287
 msgid "Export these changes (CSV)"
 msgstr ""
 
-#: includes/export.php:47
+#: includes/export.php:90
+#: includes/network.php:339
 #: includes/settings-tab.php:27
 msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/network.php:20
+#: includes/network.php:238
+msgid "Sitekeel: all sites"
+msgstr ""
+
+#: includes/network.php:21
+msgid "Sitekeel"
+msgstr ""
+
+#. translators: 1: sites with a timeline, 2: sites in the network.
+#: includes/network.php:242
+msgid "What changed anywhere on the network. %1$d of %2$d sites have a timeline: a site gets one when Sitekeel is active on it and it is visited for the first time."
+msgstr ""
+
+#: includes/network.php:248
+msgid "Search"
+msgstr ""
+
+#: includes/network.php:252
+#: includes/network.php:297
+msgid "Site"
+msgstr ""
+
+#: includes/network.php:254
+msgid "All sites"
+msgstr ""
+
+#: includes/network.php:261
+#: includes/network.php:299
+msgid "Source"
+msgstr ""
+
+#: includes/network.php:263
+msgid "All"
+msgstr ""
+
+#: includes/network.php:270
+msgid "Period"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/network.php:274
+msgid "All time"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/network.php:274
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/network.php:278
+msgid "Important changes only"
+msgstr ""
+
+#: includes/network.php:279
+msgid "Filter"
+msgstr ""
+
+#: includes/network.php:287
+msgid "Export this site (CSV)"
+msgstr ""
+
+#: includes/network.php:291
+msgid "No changes for this choice."
+msgstr ""
+
+#: includes/network.php:296
+msgid "When"
+msgstr ""
+
+#: includes/network.php:298
+msgid "What changed"
+msgstr ""
+
+#: includes/network.php:300
+msgid "By"
+msgstr ""
+
+#: includes/network.php:323
+msgid "Newer"
+msgstr ""
+
+#: includes/network.php:326
+msgid "Older"
 msgstr ""
 
 #: includes/settings-tab.php:17
